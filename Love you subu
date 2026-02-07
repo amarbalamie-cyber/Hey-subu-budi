@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hey Subu ❤️</title>
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+.container {
+    z-index:2;
+}
+
+h1 {
+    font-size:40px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px pink; }
+}
+
+button {
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes {
+    background:white;
+    color:#ff4e8a;
+}
+
+.no {
+    background:#ff1e56;
+    color:white;
+    position:absolute;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+#message {
+    margin-top:20px;
+    font-size:22px;
+}
+
+/* Floating hearts */
+.heart {
+    position:absolute;
+    color:white;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity:1; }
+    to { transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey Subu ❤️</h1>
+    <h2>Will You Be Mine Forever?</h2>
+
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="no" id="noBtn" onmouseover="moveButton()">No 😜</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function yesClick(){
+    document.getElementById("message").innerHTML =
+    "Yayyyy 😍 Subu said YES! ❤️ I Love You So Much 💖";
+}
+
+function moveButton(){
+    var btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+
+// Floating hearts generator
+setInterval(function(){
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
